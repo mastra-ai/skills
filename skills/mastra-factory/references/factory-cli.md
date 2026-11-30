@@ -125,7 +125,7 @@ Important contracts:
 - `metrics` accepts optional `from` and `to` timestamps.
 - `decision list` accepts `before`, `limit`, and `statuses`.
 - `attention list` accepts `view` (`open`, `unread`, or `archived`; default `open`), repeatable `kind`, `search`, `limit` (default 25, capped at 50), and `before` (the opaque `nextCursor`).
-- Attention kinds are `automation-failed` (failed dispatch decision), `automation-proposed` (proposed run awaiting approval), `mention`, `activity` (participant activity), and `agent-waiting` (a parked run waiting for input).
+- Attention kinds are `automation-failed` (failed dispatch decision), `automation-proposed` (proposed run awaiting approval), and `agent-waiting` (a parked run waiting for input).
 - `attention read-all` accepts optional `before`.
 
 ## Read-only workflow
