@@ -100,3 +100,43 @@ test("preserves the missing-registry error with no linked installation", (t) => 
   assert.ok(result.stderr.includes(join(project, "node_modules/@mastra/core/dist/provider-registry.json")));
   assert.match(result.stderr, /ENOENT/);
 });
+
+test("finds the app installation when run from a subfolder of the app", (t) => {
+  const { project, run } = createProject(t);
+  linkCore(project, "apps/api", createIsolatedCore(project));
+  const subfolder = join(project, "apps/api/src/agents");
+  mkdirSync(subfolder, { recursive: true });
+
+  const result = run(subfolder);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /test\s+Test\s+1/);
+});
+
+test("prefers the nearest ancestor installation over nested ones", (t) => {
+  const { project, run } = createProject(t);
+  writeRegistry(join(project, "apps/api/node_modules/@mastra/core"), "nearest");
+  writeRegistry(join(project, "apps/api/src/fixtures/node_modules/@mastra/core"), "nested");
+  const subfolder = join(project, "apps/api/src");
+
+  const result = run(subfolder);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /nearest\s+Test\s+1/);
+});
+
+test("searches nested workspaces up to four levels deep", (t) => {
+  const { project, run } = createProject(t);
+  linkCore(project, "packages/scope/group/app", createIsolatedCore(project));
+
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /test\s+Test\s+1/);
+});
+
+test("does not search deeper than four levels", (t) => {
+  const { project, run } = createProject(t);
+  linkCore(project, "a/b/c/d/e", createIsolatedCore(project));
+
+  const result = run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Error: Could not load provider registry/);
+});
