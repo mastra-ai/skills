@@ -177,8 +177,8 @@ export const weatherAgent = new Agent({
 **Note:** Model format is `"provider/model-name"`. Examples:
 
 - `"google/gemini-2.5-pro"`
-- `"openai/gpt-5.4"`
-- `"anthropic/claude-sonnet-4-5"`
+- `"openai/gpt-6.2-sol"`
+- `"anthropic/claude-sonnet-5-5"`
 
 ### Step 8: Create mastra entry point
 

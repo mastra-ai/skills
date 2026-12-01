@@ -163,7 +163,7 @@ const agent = new Agent({
   id: "chat-agent",
   name: "Chat Agent",
   instructions: "You are a helpful assistant.",
-  model: "openai/gpt-5.4",
+  model: "openai/gpt-6.2-sol",
   memory,
 });
 
@@ -502,16 +502,16 @@ Error: Invalid model format
 
 ```typescript
 const agent = new Agent({
-  model: "openai/gpt-5.4", // ✅ Correct
-  // NOT: model: 'gpt-5.4'       // ❌ Missing provider
+  model: "openai/gpt-6.2-sol", // ✅ Correct
+  // NOT: model: 'gpt-6.2-sol'       // ❌ Missing provider
 });
 ```
 
 **Common models**:
 
-- OpenAI: `openai/gpt-5.4`, `openai/gpt-5-mini`
-- Anthropic: `anthropic/claude-sonnet-4-5`, `anthropic/claude-haiku-4-5`, `anthropic/claude-opus-4-6`
-- Google: `google/gemini-2.5-pro`, `google/gemini-2.5-flash`
+- OpenAI: `openai/gpt-6.2-sol`
+- Anthropic: `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, `anthropic/claude-opus-5-5`
+- Google: `google/gemini-2.5-pro`, `google/gemini-3.8-flash`
 
 **Use embedded docs to verify**:
 
