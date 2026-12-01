@@ -509,7 +509,7 @@ const agent = new Agent({
 
 **Common models**:
 
-- OpenAI: `openai/gpt-6.2-sol`
+- OpenAI: `openai/gpt-6.2-sol`, `openai/gpt-6.2-astra`, `openai/gpt-6-luna`
 - Anthropic: `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, `anthropic/claude-opus-5-5`
 - Google: `google/gemini-2.5-pro`, `google/gemini-3.8-flash`
 
