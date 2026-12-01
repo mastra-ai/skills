@@ -145,6 +145,7 @@ const agent = new Agent({
 ```typescript
 // 1. Configure storage
 const storage = new PostgresStore({
+  id: "pg-storage",
   connectionString: process.env.DATABASE_URL,
 });
 
@@ -160,6 +161,9 @@ const memory = new Memory({
 // 3. Assign memory to agent
 const agent = new Agent({
   id: "chat-agent",
+  name: "Chat Agent",
+  instructions: "You are a helpful assistant.",
+  model: "openai/gpt-5.4",
   memory,
 });
 
@@ -428,6 +432,7 @@ DATABASE_URL=postgresql://postgres:password@localhost:5432/mastra
 
 ```typescript
 const storage = new PostgresStore({
+  id: "pg-storage",
   connectionString: process.env.DATABASE_URL,
 });
 await storage.init(); // Creates tables if needed
@@ -548,5 +553,5 @@ npx tsc --showConfig
 
 1. **Check embedded docs**: Check embedded docs (see `embedded-docs.md`)
 2. **Search documentation**: [mastra.ai/docs](https://mastra.ai/docs)
-3. **Check version compatibility**: Ensure all @mastra packages are same version
+3. **Check version compatibility**: Ensure installed @mastra packages satisfy each other's peer dependency ranges (versions differ between packages; `npm ls` reports invalid peers)
 4. **File an issue**: [github.com/mastra-ai/mastra](https://github.com/mastra-ai/mastra)
