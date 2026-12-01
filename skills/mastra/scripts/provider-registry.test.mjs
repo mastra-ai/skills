@@ -140,3 +140,20 @@ test("does not search deeper than four levels", (t) => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Error: Could not load provider registry/);
 });
+
+test("prefers the caller's installation over the one beside the installed script", (t) => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "provider-registry-")));
+  t.after(() => rmSync(root, { recursive: true }));
+  const rootCore = join(root, "node_modules/@mastra/core");
+  writeRegistry(rootCore, "root");
+  const installedScript = join(rootCore, "skills/mastra/scripts/provider-registry.mjs");
+  mkdirSync(dirname(installedScript), { recursive: true });
+  copyFileSync(script, installedScript);
+  const app = join(root, "apps/api");
+  writeRegistry(join(app, "node_modules/@mastra/core"), "app");
+
+  const result = spawnSync(process.execPath, [installedScript, "--list"], { cwd: app, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /app\s+Test\s+1/);
+  assert.doesNotMatch(result.stdout, /root\s+Test/);
+});
