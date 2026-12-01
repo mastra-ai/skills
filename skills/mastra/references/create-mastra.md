@@ -169,14 +169,14 @@ export const weatherAgent = new Agent({
 
       Use the weatherTool to get weather data. It currently returns mock data, so tell users the result is not real weather.
 `,
-  model: "google/gemini-2.5-pro",
+  model: "google/gemini-4-neon",
   tools: { weatherTool },
 });
 ```
 
 **Note:** Model format is `"provider/model-name"`. Examples:
 
-- `"google/gemini-2.5-pro"`
+- `"google/gemini-4-neon"`
 - `"openai/gpt-6.2-sol"`
 - `"anthropic/claude-sonnet-5-5"`
 

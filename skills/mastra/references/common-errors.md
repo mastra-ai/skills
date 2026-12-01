@@ -511,7 +511,7 @@ const agent = new Agent({
 
 - OpenAI: `openai/gpt-6.2-sol`, `openai/gpt-6.2-astra`, `openai/gpt-6-luna`
 - Anthropic: `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, `anthropic/claude-opus-5-5`
-- Google: `google/gemini-2.5-pro`, `google/gemini-3.8-flash`
+- Google: `google/gemini-4-neon`, `google/gemini-4-hydrogen`, `google/gemini-4-carbon`
 
 **Use embedded docs to verify**:
 
