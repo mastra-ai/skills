@@ -120,7 +120,7 @@ On Mastra Platform:
 - Limits: 5 distinct words per request, 256 characters per predicate, 120-day time range. Searches over 7 days can take up to 60 seconds and are limited per organization.
 - Errors: `404` means word search isn't enabled; `422 time_range_too_large` means narrow to 120 days; `422 invalid_literal` means more than 5 words; `422` or `504` `search_too_expensive` means narrow the time range or add structured filters; `429 search_busy` means wait a minute and retry. The CLI's default request timeout is 30 seconds, so pass `--timeout 90000` (milliseconds) for searches over 7 days.
 
-Read the [Platform word search rules](https://mastra.ai/docs/mastra-platform/observability/overview#search-span-content) before explaining missing results.
+Read the [token search reference](https://mastra.ai/reference/observability/tracing/advanced-queries#search-span-content-by-token) for the predicate contract, and apply the Platform rules above before explaining missing results.
 
 ## Aggregate traces
 
