@@ -56,6 +56,7 @@ curl -i -X POST https://mastra.ai/api/feedback \
 - `category` is required: use `bug` or `docs` under this skill. The endpoint also accepts `feature_request` and `other`, but those are outside this skill's submission policy.
 - `note` is required: 20–4,000 characters. Include what was attempted, expected versus observed behavior, and minimal anonymized context such as Mastra package versions, public API names, a prose reproduction, or a concise description of the error.
 - `url` is optional, at most 2,048 characters. Only include an actually encountered public Mastra documentation URL identifying the affected documentation, without private query parameters or identifiers; never invent, fetch, or validate a URL just to submit feedback. Omit it when none is available.
+- `source` is a reserved optional enum for trusted Mastra-operated surfaces (currently `platform-mcp` and `skill`) that identifies the submitting surface, not the agent; always omit it under this skill. Unknown values are rejected.
 - Keep the entire JSON body within 16 KiB. Send no other fields: never add email, ratings, agent names, or IDs as body fields.
 - Before sending, check both `note` and `url` against the privacy rules above. If useful evidence cannot be shared safely, skip automatic reporting.
 
