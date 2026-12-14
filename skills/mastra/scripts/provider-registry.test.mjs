@@ -157,3 +157,49 @@ test("prefers the caller's installation over the one beside the installed script
   assert.match(result.stdout, /app\s+Test\s+1/);
   assert.doesNotMatch(result.stdout, /root\s+Test/);
 });
+
+function runInRegistry(t, providers, args) {
+  const { project } = createProject(t);
+  const core = join(project, "node_modules/@mastra/core");
+  mkdirSync(join(core, "dist"), { recursive: true });
+  writeFileSync(join(core, "dist/provider-registry.json"), JSON.stringify({ providers }));
+  return spawnSync(process.execPath, [script, ...args], { cwd: project, encoding: "utf8" });
+}
+
+test("recommends the mastra init default for a provider", (t) => {
+  const result = runInRegistry(t, { openai: { name: "OpenAI", models: ["gpt-6.1-sol", "gpt-6.2-sol"] } }, [
+    "--provider",
+    "openai",
+  ]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Recommended default: openai\/gpt-6\.2-sol/);
+});
+
+test("lists recommended defaults the registry contains", (t) => {
+  const result = runInRegistry(
+    t,
+    {
+      openai: { name: "OpenAI", models: ["gpt-6.2-sol"] },
+      anthropic: { name: "Anthropic", models: ["claude-sonnet-5-5"] },
+      google: { name: "Google", models: ["gemini-4-neon"] },
+    },
+    ["--list"],
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(
+    result.stdout,
+    /Recommended defaults:\n  openai\/gpt-6\.2-sol\n  anthropic\/claude-sonnet-5-5\n  google\/gemini-4-neon\n/,
+  );
+});
+
+test("does not recommend a default that is missing or deprecated", (t) => {
+  const providers = {
+    openai: { name: "OpenAI", models: ["gpt-6.2-sol"], deprecatedModels: ["gpt-6.2-sol"] },
+    anthropic: { name: "Anthropic", models: ["claude-opus-5"] },
+  };
+  for (const args of [["--provider", "openai"], ["--provider", "anthropic"], ["--list"]]) {
+    const result = runInRegistry(t, providers, args);
+    assert.equal(result.status, 0, result.stderr);
+    assert.doesNotMatch(result.stdout, /Recommended/);
+  }
+});
