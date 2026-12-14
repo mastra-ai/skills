@@ -172,29 +172,29 @@ test("recommends the mastra init default for a provider", (t) => {
     "openai",
   ]);
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Recommended default \(same as mastra init\): openai\/gpt-6\.1-sol/);
+  assert.match(result.stdout, /Recommended default \(same as mastra init\): openai\/gpt-6\.2-sol/);
 });
 
 test("lists recommended defaults the registry contains", (t) => {
   const result = runInRegistry(
     t,
     {
-      openai: { name: "OpenAI", models: ["gpt-6.1-sol"] },
+      openai: { name: "OpenAI", models: ["gpt-6.2-sol"] },
       anthropic: { name: "Anthropic", models: ["claude-sonnet-5-5"] },
-      google: { name: "Google", models: ["gemini-3.8-flash"] },
+      google: { name: "Google", models: ["gemini-4-neon"] },
     },
     ["--list"],
   );
   assert.equal(result.status, 0, result.stderr);
   assert.match(
     result.stdout,
-    /Recommended defaults \(same as mastra init\):\n  openai\/gpt-6\.1-sol\n  anthropic\/claude-sonnet-5-5\n  google\/gemini-3\.8-flash\n/,
+    /Recommended defaults \(same as mastra init\):\n  openai\/gpt-6\.2-sol\n  anthropic\/claude-sonnet-5-5\n  google\/gemini-4-neon\n/,
   );
 });
 
 test("does not recommend a default that is missing or deprecated", (t) => {
   const providers = {
-    openai: { name: "OpenAI", models: ["gpt-6.1-sol"], deprecatedModels: ["gpt-6.1-sol"] },
+    openai: { name: "OpenAI", models: ["gpt-6.2-sol"], deprecatedModels: ["gpt-6.2-sol"] },
     anthropic: { name: "Anthropic", models: ["claude-opus-5"] },
   };
   for (const args of [["--provider", "openai"], ["--provider", "anthropic"], ["--list"]]) {

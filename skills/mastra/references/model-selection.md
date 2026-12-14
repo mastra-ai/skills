@@ -32,9 +32,9 @@ If the user did not name a model, use the provider's recommended default. These 
 
 | Provider  | Recommended default           |
 | --------- | ----------------------------- |
-| OpenAI    | `openai/gpt-6.1-sol`          |
+| OpenAI    | `openai/gpt-6.2-sol`          |
 | Anthropic | `anthropic/claude-sonnet-5-5` |
-| Google    | `google/gemini-3.8-flash`     |
+| Google    | `google/gemini-4-neon`        |
 
 `--provider` prints the provider's recommended default, and `--list` prints all three, when the installed registry lists the model and has not deprecated it. If the script prints no recommendation for a provider, pick a current model from its list. Verify the recommended default with the script like any other model ID.
 

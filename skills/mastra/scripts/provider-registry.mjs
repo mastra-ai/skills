@@ -9,9 +9,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // Mirrors getModelIdentifier() in mastra-ai/mastra packages/cli/src/commands/init/utils.ts,
 // the defaults `mastra init` writes. Update both together.
 const RECOMMENDED_MODELS = {
-  openai: "gpt-6.1-sol",
+  openai: "gpt-6.2-sol",
   anthropic: "claude-sonnet-5-5",
-  google: "gemini-3.8-flash",
+  google: "gemini-4-neon",
 };
 
 function findRegistryPath() {

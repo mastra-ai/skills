@@ -145,9 +145,9 @@ Before writing any model ID, whether the user named it or you chose it, run `scr
 
 | Provider  | Recommended default           |
 | --------- | ----------------------------- |
-| OpenAI    | `openai/gpt-6.1-sol`          |
+| OpenAI    | `openai/gpt-6.2-sol`          |
 | Anthropic | `anthropic/claude-sonnet-5-5` |
-| Google    | `google/gemini-3.8-flash`     |
+| Google    | `google/gemini-4-neon`        |
 
 The script prints the recommended default for these providers when the installed registry lists it. See [`references/model-selection.md`](references/model-selection.md).
 
