@@ -99,10 +99,11 @@ Use `mastra api` to inspect or call resources on local dev servers, Mastra platf
 
 ### Local traces
 
-To inspect local traces, always pass the local URL explicitly. Depending on the CLI version and whether the project is linked to Mastra platform, observability commands (`trace`, `span`, `log`, `score`, `metric`, `feedback`) without `--url` may query hosted Mastra Platform Observability instead of the local dev server:
+In an unlinked project with `mastra dev` running, observability commands (`trace`, `span`, `log`, `score`, `metric`, `feedback`) query the local server. In a linked project, or with Mastra platform environment variables set, they query hosted Mastra Platform Observability; pass `--url http://localhost:4111` to read local traces there:
 
 ```bash
-npx mastra api --url http://localhost:4111 trace list '{"page":0,"perPage":10}'
+npx mastra api trace list '{"page":0,"perPage":10}'
+npx mastra api --url http://localhost:4111 trace list '{"page":0,"perPage":10}' # linked project
 ```
 
 A local server records traces only when the `Mastra` instance configures observability storage and an `Observability` instance with `MastraStorageExporter`. A new project, including one from `create-mastra --empty`, has neither, so the list stays empty until you add them and run an agent. See [`references/mastra-api.md`](references/mastra-api.md#local-traces) for the setup.
