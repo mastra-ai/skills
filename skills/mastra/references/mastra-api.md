@@ -15,7 +15,7 @@ The CLI can interact with any reachable Mastra server:
 - Remote/self-hosted server: Use the server URL
 - Hosted Mastra Platform Observability: `https://observability.mastra.ai` (auto-targeted by `trace`, `span`, `log`, `score`, and `metric` commands)
 
-For local servers, `mastra api` defaults to `http://localhost:4111`:
+For local servers, runtime commands default to `http://localhost:4111`. Observability commands do not; see [Local traces](#local-traces):
 
 ```bash
 npx mastra api agent list
@@ -67,6 +67,66 @@ npx mastra api metric names
 ```
 
 Pass `--url` and `--header` only when overriding the hosted observability target or credentials.
+
+### Local traces
+
+To read traces, spans, logs, scores, or metrics from a local `mastra dev` server, always pass `--url http://localhost:4111`. Without it, the command queries hosted Observability, not the local server, even when the local server is running.
+
+```bash
+npx mastra api --url http://localhost:4111 trace list '{"page":0,"perPage":10}'
+```
+
+The local server returns traces only if the project records them. A new project, including one from `create-mastra --empty`, configures neither storage nor observability, so the list stays empty. To record traces:
+
+1. Install the storage and observability packages:
+
+   ```bash
+   npm install @mastra/libsql @mastra/duckdb @mastra/observability
+   ```
+
+2. Configure storage, with the observability domain on DuckDB, and an `Observability` instance with `MastraStorageExporter` in `src/mastra/index.ts`:
+
+   ```typescript
+   import { Mastra } from "@mastra/core/mastra";
+   import { MastraCompositeStore } from "@mastra/core/storage";
+   import { DuckDBStore } from "@mastra/duckdb";
+   import { LibSQLStore } from "@mastra/libsql";
+   import { MastraStorageExporter, Observability } from "@mastra/observability";
+   import { myAgent } from "./agents/my-agent"; // TODO: your agents
+
+   export const mastra = new Mastra({
+     agents: { myAgent },
+     storage: new MastraCompositeStore({
+       id: "composite-storage",
+       default: new LibSQLStore({
+         id: "mastra-storage",
+         url: "file:./mastra.db",
+       }),
+       domains: {
+         observability: await new DuckDBStore().getStore("observability"),
+       },
+     }),
+     observability: new Observability({
+       configs: {
+         default: {
+           serviceName: "my-app",
+           exporters: [new MastraStorageExporter()],
+         },
+       },
+     }),
+   });
+   ```
+
+3. Restart `mastra dev`, run an agent, then list traces:
+
+   ```bash
+   npx mastra api --url http://localhost:4111 agent run my-agent '{"messages":"Hello"}'
+   npx mastra api --url http://localhost:4111 trace list '{"page":0,"perPage":10}'
+   ```
+
+   The exporter writes spans in batches, so a trace can take a few seconds to appear. Failed runs are recorded too.
+
+Studio shows the same local traces to a human user. To inspect them yourself, use the CLI.
 
 ## Decision flow
 
