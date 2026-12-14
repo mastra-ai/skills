@@ -172,7 +172,7 @@ test("recommends the mastra init default for a provider", (t) => {
     "openai",
   ]);
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Recommended default \(same as mastra init\): openai\/gpt-6\.2-sol/);
+  assert.match(result.stdout, /Recommended default: openai\/gpt-6\.2-sol/);
 });
 
 test("lists recommended defaults the registry contains", (t) => {
@@ -188,7 +188,7 @@ test("lists recommended defaults the registry contains", (t) => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(
     result.stdout,
-    /Recommended defaults \(same as mastra init\):\n  openai\/gpt-6\.2-sol\n  anthropic\/claude-sonnet-5-5\n  google\/gemini-4-neon\n/,
+    /Recommended defaults:\n  openai\/gpt-6\.2-sol\n  anthropic\/claude-sonnet-5-5\n  google\/gemini-4-neon\n/,
   );
 });
 

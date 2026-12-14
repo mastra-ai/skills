@@ -196,7 +196,7 @@ function listProviders(registry) {
     .map((key) => [key, recommendedModel(registry, key)])
     .filter(([, model]) => model);
   if (recommended.length > 0) {
-    console.log(`\nRecommended defaults (same as mastra init):`);
+    console.log(`\nRecommended defaults:`);
     for (const [key, model] of recommended) console.log(`  ${key}/${model}`);
   }
   console.log(`\nMastra Gateway (mastra): run --provider mastra for its live catalog.`);
@@ -259,7 +259,7 @@ function listModels(registry, providerName) {
 
   console.log(`${provider.name || providerName} — ${models.length} models\n`);
   const recommended = recommendedModel(registry, providerName);
-  if (recommended) console.log(`Recommended default (same as mastra init): ${providerName}/${recommended}\n`);
+  if (recommended) console.log(`Recommended default: ${providerName}/${recommended}\n`);
   for (const model of models) {
     console.log(`  ${model}`);
   }
