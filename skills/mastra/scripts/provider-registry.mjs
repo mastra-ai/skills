@@ -168,12 +168,16 @@ Mastra Gateway (--provider mastra) fetches the live model catalog used with v2 (
   MASTRA_GATEWAY_URL       Gateway base URL (default https://gateway-api.mastra.ai)`);
 }
 
+function isDeprecated(provider, model) {
+  return Array.isArray(provider.deprecatedModels) && provider.deprecatedModels.includes(model);
+}
+
 // Only recommend a default the installed registry lists and has not deprecated.
 function recommendedModel(registry, key) {
   const model = RECOMMENDED_MODELS[key];
   const provider = registry.providers[key];
   if (!model || !provider?.models.includes(model)) return null;
-  if (Array.isArray(provider.deprecatedModels) && provider.deprecatedModels.includes(model)) return null;
+  if (isDeprecated(provider, model)) return null;
   return model;
 }
 
@@ -261,7 +265,7 @@ function listModels(registry, providerName) {
   const recommended = recommendedModel(registry, providerName);
   if (recommended) console.log(`Recommended default: ${providerName}/${recommended}\n`);
   for (const model of models) {
-    console.log(`  ${model}`);
+    console.log(`  ${model}${isDeprecated(provider, model) ? " (deprecated)" : ""}`);
   }
 }
 
