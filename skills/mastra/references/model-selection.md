@@ -36,6 +36,6 @@ If the user did not name a model, use the provider's recommended default. These 
 | Anthropic | `anthropic/claude-sonnet-5-5` |
 | Google    | `google/gemini-4-neon`        |
 
-`--provider` prints the provider's recommended default, and `--list` prints all three, when the installed registry lists the model and has not deprecated it. If the script prints no recommendation for a provider, pick a current model from its list. Verify the recommended default with the script like any other model ID.
+`--provider` prints the provider's recommended default, and `--list` prints all three, when the installed registry lists the model and has not deprecated it. If the script prints no recommendation for a provider, pick a current model from its list. Models marked `(deprecated)` may still work, but avoid them for new code. Verify the recommended default with the script like any other model ID.
 
 For new-project scaffolds, see [`create-mastra.md`](create-mastra.md).

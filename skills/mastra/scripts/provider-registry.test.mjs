@@ -203,3 +203,15 @@ test("does not recommend a default that is missing or deprecated", (t) => {
     assert.doesNotMatch(result.stdout, /Recommended/);
   }
 });
+
+test("marks deprecated models without hiding them from the provider list", (t) => {
+  const mistral = {
+    name: "Mistral",
+    models: ["codestral-2508", "mistral-large-latest"],
+    deprecatedModels: ["codestral-2508"],
+  };
+  const result = runInRegistry(t, { mistral }, ["--provider", "mistral"]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /^  codestral-2508 \(deprecated\)$/m);
+  assert.match(result.stdout, /^  mistral-large-latest$/m);
+});
